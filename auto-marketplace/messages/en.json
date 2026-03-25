@@ -1,0 +1,141 @@
+{
+  "navigation": {
+    "buy": "Buy Cars",
+    "sell": "Sell Your Car",
+    "dashboard": "Dashboard",
+    "favorites": "Favorites",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "price": "Price",
+    "mileage": "Mileage",
+    "year": "Year",
+    "location": "Location",
+    "contact": "Contact",
+    "message": "Message",
+    "call": "Call",
+    "save": "Save",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "next": "Next",
+    "back": "Back"
+  },
+  "hero": {
+    "headline": "Find Your Perfect Car",
+    "subheadline": "Trusted marketplace with verified sellers and inspected vehicles",
+    "searchPlaceholder": "Brand, model, or location...",
+    "buyButton": "Browse Cars",
+    "sellButton": "Sell Your Car"
+  },
+  "categories": {
+    "title": "Shop by Category",
+    "suv": "SUVs",
+    "sedan": "Sedans",
+    "electric": "Electric Vehicles",
+    "luxury": "Luxury",
+    "family": "Family Cars"
+  },
+  "featured": {
+    "title": "Featured Listings",
+    "viewAll": "View All Listings"
+  },
+  "trust": {
+    "verified": "Verified Sellers",
+    "inspected": "Inspected Vehicles",
+    "financing": "Easy Financing",
+    "secure": "Secure Transactions"
+  },
+  "carDetails": {
+    "title": "Vehicle Details",
+    "specs": "Specifications",
+    "features": "Features",
+    "condition": "Condition",
+    "history": "Ownership History",
+    "inspection": "Inspection Report",
+    "messageSeller": "Message Seller",
+    "callSeller": "Call Seller",
+    "bookInspection": "Book Inspection",
+    "saveListing": "Save Listing",
+    "similarCars": "Similar Cars"
+  },
+  "seller": {
+    "dashboard": "Seller Dashboard",
+    "newListing": "New Listing",
+    "myListings": "My Listings",
+    "performance": "Performance",
+    "views": "Views",
+    "saves": "Saves",
+    "messages": "Messages",
+    "leads": "Leads",
+    "activeListing": "Active Listings",
+    "soldListing": "Sold Listings",
+    "edit": "Edit",
+    "pause": "Pause",
+    "promote": "Promote",
+    "markAsSold": "Mark as Sold"
+  },
+  "form": {
+    "basicDetails": "Basic Details",
+    "condition": "Condition & History",
+    "pricing": "Pricing",
+    "photos": "Upload Photos",
+    "sellerInfo": "Seller Information",
+    "review": "Review & Publish",
+    "progressIndicator": "Step {current} of {total}",
+    "brandModel": "Brand & Model",
+    "yearMileage": "Year & Mileage",
+    "fuelType": "Fuel Type",
+    "transmission": "Transmission",
+    "driveTrain": "Drive Train",
+    "bodyType": "Body Type",
+    "askingPrice": "Asking Price",
+    "description": "Description",
+    "phoneNumber": "Phone Number",
+    "email": "Email",
+    "sellerType": "Seller Type",
+    "publishSuccess": "Your listing has been published!",
+    "continuePosting": "Continue Posting",
+    "viewListing": "View Listing"
+  },
+  "search": {
+    "title": "Search Cars",
+    "noResults": "No cars found. Try adjusting your filters.",
+    "resultsCount": "Showing {count} results",
+    "sortBy": "Sort By:",
+    "newest": "Newest",
+    "priceLowToHigh": "Price: Low to High",
+    "priceHighToLow": "Price: High to Low",
+    "mileage": "Mileage",
+    "year": "Year"
+  },
+  "filter": {
+    "brand": "Brand",
+    "model": "Model",
+    "year": "Year",
+    "mileage": "Mileage",
+    "fuelType": "Fuel Type",
+    "transmission": "Transmission",
+    "driverain": "Drive Train",
+    "bodyType": "Body Type",
+    "priceRange": "Price Range",
+    "condition": "Condition",
+    "location": "Location",
+    "apply": "Apply Filters",
+    "reset": "Reset",
+    "min": "Min",
+    "max": "Max"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "message": "Sorry, we couldn't find what you're looking for.",
+    "goHome": "Go Home"
+  }
+}

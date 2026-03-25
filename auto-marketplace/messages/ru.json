@@ -1,0 +1,141 @@
+{
+  "navigation": {
+    "buy": "Купить",
+    "sell": "Продать машину",
+    "dashboard": "Кабинет",
+    "favorites": "Избранное",
+    "profile": "Профиль",
+    "logout": "Выход",
+    "login": "Вход"
+  },
+  "common": {
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "sort": "Сортировка",
+    "price": "Цена",
+    "mileage": "Пробег",
+    "year": "Год",
+    "location": "Геолокация",
+    "contact": "Контакт",
+    "message": "Сообщение",
+    "call": "Позвонить",
+    "save": "Сохранить",
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "cancel": "Отмена",
+    "submit": "Отправить",
+    "next": "Далее",
+    "back": "Назад"
+  },
+  "hero": {
+    "headline": "Найди свой идеальный автомобиль",
+    "subheadline": "Надежный маркетплейс с проверенными продавцами и осмотренными авто",
+    "searchPlaceholder": "Марка, модель или город...",
+    "buyButton": "Смотреть объявления",
+    "sellButton": "Продать машину"
+  },
+  "categories": {
+    "title": "По категориям",
+    "suv": "Внедорожники",
+    "sedan": "Седаны",
+    "electric": "Электромобили",
+    "luxury": "Люкс",
+    "family": "Семейные"
+  },
+  "featured": {
+    "title": "Избранные объявления",
+    "viewAll": "Смотреть все объявления"
+  },
+  "trust": {
+    "verified": "Проверенные продавцы",
+    "inspected": "Осмотренные авто",
+    "financing": "Легкий кредит",
+    "secure": "Безопасные сделки"
+  },
+  "carDetails": {
+    "title": "Описание автомобиля",
+    "specs": "Характеристики",
+    "features": "Особенности",
+    "condition": "Состояние",
+    "history": "История владения",
+    "inspection": "Отчет об осмотре",
+    "messageSeller": "Написать продавцу",
+    "callSeller": "Позвонить",
+    "bookInspection": "Заказать осмотр",
+    "saveListing": "Сохранить объявление",
+    "similarCars": "Похожие авто"
+  },
+  "seller": {
+    "dashboard": "Кабинет продавца",
+    "newListing": "Новое объявление",
+    "myListings": "Мои объявления",
+    "performance": "Статистика",
+    "views": "Просмотров",
+    "saves": "Сохранений",
+    "messages": "Сообщений",
+    "leads": "Лидов",
+    "activeListing": "Активных объявлений",
+    "soldListing": "Продано объявлений",
+    "edit": "Редактировать",
+    "pause": "Приостановить",
+    "promote": "Продвинуть",
+    "markAsSold": "Отметить как продано"
+  },
+  "form": {
+    "basicDetails": "Основной информация",
+    "condition": "Состояние и история",
+    "pricing": "Цена",
+    "photos": "Загрузить фото",
+    "sellerInfo": "Информация о продавце",
+    "review": "Проверка и публикация",
+    "progressIndicator": "Шаг {current} из {total}",
+    "brandModel": "Марка и модель",
+    "yearMileage": "Год и пробег",
+    "fuelType": "Тип топлива",
+    "transmission": "Коробка передач",
+    "driveTrain": "Привод",
+    "bodyType": "Кузов",
+    "askingPrice": "Запрашиваемая цена",
+    "description": "Описание",
+    "phoneNumber": "Номер телефона",
+    "email": "Email",
+    "sellerType": "Тип продавца",
+    "publishSuccess": "Ваше объявление опубликовано!",
+    "continuePosting": "Продолжить размещение",
+    "viewListing": "Смотреть объявление"
+  },
+  "search": {
+    "title": "Поиск машин",
+    "noResults": "Машины не найдены. Попробуйте изменить фильтры.",
+    "resultsCount": "Показано {count} результатов",
+    "sortBy": "Сортировать по:",
+    "newest": "Новые",
+    "priceLowToHigh": "Цена: дешевле",
+    "priceHighToLow": "Цена: дороже",
+    "mileage": "Пробег",
+    "year": "Год"
+  },
+  "filter": {
+    "brand": "Марка",
+    "model": "Модель",
+    "year": "Год",
+    "mileage": "Пробег",
+    "fuelType": "Топливо",
+    "transmission": "Коробка",
+    "driveTrain": "Привод",
+    "bodyType": "Кузов",
+    "priceRange": "Цена",
+    "condition": "Состояние",
+    "location": "Город",
+    "apply": "Применить",
+    "reset": "Сбросить",
+    "min": "От",
+    "max": "До"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "message": "Извините, мы не нашли то, что вы ищете.",
+    "goHome": "На главную"
+  }
+}
