@@ -1,10 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 export default function Footer() {
   const t = useTranslations();
+  const locale = useLocale();
 
   return (
     <footer className="bg-gray-900 text-white mt-20">
@@ -28,17 +29,17 @@ export default function Footer() {
             <h3 className="font-bold mb-4">Platform</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/search" className="hover:text-white transition">
+                <Link href={`/${locale}/search`} className="hover:text-white transition">
                   {t('navigation.buy')}
                 </Link>
               </li>
               <li>
-                <Link href="/sell" className="hover:text-white transition">
+                <Link href={`/${locale}/sell`} className="hover:text-white transition">
                   {t('navigation.sell')}
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-white transition">
+                <Link href={`/${locale}/dashboard`} className="hover:text-white transition">
                   {t('navigation.dashboard')}
                 </Link>
               </li>

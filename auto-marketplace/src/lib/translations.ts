@@ -1,14 +1,6 @@
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
-
-// Import all message files
-import en from '../../messages/en.json';
-import ru from '../../messages/ru.json';
-import hy from '../../messages/hy.json';
-
-type Locale = 'en' | 'ru' | 'hy';
-
-const messages: Record<Locale, typeof en> = { en, ru, hy };
+import { defaultLocale, locales, messages, type Locale } from '@/src/i18n/request';
 
 function getNestedValue(obj: any, path: string): string {
   return path.split('.').reduce((current, key) => current?.[key], obj) || path;
@@ -24,7 +16,8 @@ export function useTranslations(namespace?: string) {
 
   const locale = useMemo(() => {
     const match = pathname.match(/^\/([a-z]{2})/);
-    return (match ? match[1] : 'en') as Locale;
+    const candidate = match ? match[1] : defaultLocale;
+    return (locales.includes(candidate as Locale) ? candidate : defaultLocale) as Locale;
   }, [pathname]);
 
   const t = (key: string, params?: Record<string, any> | string, defaultValue?: string): string => {

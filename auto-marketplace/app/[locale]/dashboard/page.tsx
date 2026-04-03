@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useTranslations } from '@/src/lib/translations';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -45,9 +46,10 @@ const mockListings = [
 
 export default function DashboardPage() {
   const t = useTranslations('seller');
+  const currentLocale = useLocale();
   const { user } = useApp();
   const params = useParams();
-  const locale = (params as { locale?: string })?.locale || 'en';
+  const locale = (params as { locale?: string })?.locale || currentLocale || 'en';
 
   if (!user) {
     return (
@@ -125,7 +127,7 @@ export default function DashboardPage() {
               <h1 className="text-4xl font-bold mb-2">{t('dashboard')}</h1>
               <p className="text-gray-600">Welcome back! Manage your listings here.</p>
             </div>
-            <Link href="/sell" className="btn btn-primary">
+            <Link href={`/${locale}/sell`} className="btn btn-primary">
               {t('newListing')}
             </Link>
           </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { AppProvider } from '@/src/lib/context';
 
 const locales = ['en', 'ru', 'hy'];
@@ -19,18 +19,17 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  console.log('Layout locale from params:', locale);
 
   if (!locales.includes(locale)) {
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getMessages({ locale });
-  console.log('Messages loaded for locale:', locale, 'keys:', Object.keys(messages));
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      {children}
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <AppProvider>{children}</AppProvider>
     </NextIntlClientProvider>
   );
 }

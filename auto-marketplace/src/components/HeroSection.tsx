@@ -1,11 +1,12 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
 
 export default function HeroSection() {
   const t = useTranslations('hero');
+  const locale = useLocale();
   const [searchQuery, setSearchQuery] = useState('');
 
   return (
@@ -39,7 +40,7 @@ export default function HeroSection() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="flex-1 px-6 py-4 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <Link href="/search" className="btn btn-primary whitespace-nowrap">
+              <Link href={`/${locale}/search`} className="btn btn-primary whitespace-nowrap">
                 {t('search')}
               </Link>
             </div>
@@ -47,10 +48,10 @@ export default function HeroSection() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/search" className="btn btn-primary text-lg px-8 py-4">
+            <Link href={`/${locale}/search`} className="btn btn-primary text-lg px-8 py-4">
               {t('buyButton')}
             </Link>
-            <Link href="/sell" className="btn bg-white text-gray-900 hover:bg-gray-100 text-lg px-8 py-4">
+            <Link href={`/${locale}/sell`} className="btn bg-white text-gray-900 hover:bg-gray-100 text-lg px-8 py-4">
               {t('sellButton')}
             </Link>
           </div>

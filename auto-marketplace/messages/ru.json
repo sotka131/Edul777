@@ -110,6 +110,7 @@
     "driveTrain": "Привод",
     "bodyType": "Кузов",
     "askingPrice": "Запрашиваемая цена",
+    "description": "Описание",
     "phoneNumber": "Номер телефона",
     "email": "Электронная почта",
     "sellerType": "Тип продавца",

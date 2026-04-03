@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 const featuredCars = [
@@ -56,13 +56,14 @@ const featuredCars = [
 
 export default function FeaturedListings() {
   const t = useTranslations('featured');
+  const locale = useLocale();
 
   return (
     <section className="py-16 sm:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold">{t('title')}</h2>
-          <Link href="/search" className="btn btn-primary">
+          <Link href={`/${locale}/search`} className="btn btn-primary">
             {t('viewAll')}
           </Link>
         </div>
@@ -77,7 +78,7 @@ export default function FeaturedListings() {
             const safeImage = car.image ?? '🚘';
 
             return (
-              <Link key={car.id} href={`/cars/${car.id}`} className="card overflow-hidden group">
+              <Link key={car.id} href={`/${locale}/cars/${car.id}`} className="card overflow-hidden group">
                 {/* Image */}
                 <div className="relative w-full h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-6xl group-hover:bg-gray-400 transition-colors">
                   {safeImage}

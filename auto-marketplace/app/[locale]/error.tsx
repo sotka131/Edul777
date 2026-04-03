@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 export default function Error({
@@ -12,6 +12,7 @@ export default function Error({
   reset: () => void;
 }) {
   const t = useTranslations('common');
+  const locale = useLocale();
 
   useEffect(() => {
     console.error(error);
@@ -34,7 +35,7 @@ export default function Error({
           >
             Try again
           </button>
-          <Link href="/" className="btn btn-outline">
+          <Link href={`/${locale}`} className="btn btn-outline">
             Go home
           </Link>
         </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useTranslations } from '@/src/lib/translations';
 import Link from 'next/link';
 import Header from '@/src/components/Header';
@@ -46,6 +47,7 @@ const mockFavorites = [
 
 export default function FavoritesPage() {
   const t = useTranslations();
+  const locale = useLocale();
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -64,7 +66,7 @@ export default function FavoritesPage() {
               <p className="text-gray-500 mb-6">
                 Browse cars and click the heart icon to save your favorites
               </p>
-              <Link href="/search" className="btn btn-primary">
+              <Link href={`/${locale}/search`} className="btn btn-primary">
                 Browse Cars
               </Link>
             </div>
@@ -73,7 +75,7 @@ export default function FavoritesPage() {
               {mockFavorites.map((car) => (
                 <Link
                   key={car.id}
-                  href={`/cars/${car.id}`}
+                  href={`/${locale}/cars/${car.id}`}
                   className="card overflow-hidden group relative"
                 >
                   {/* Remove from favorites */}

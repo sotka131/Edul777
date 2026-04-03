@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useTranslations } from '@/src/lib/translations';
 import Link from 'next/link';
 import Header from '@/src/components/Header';
@@ -7,6 +8,7 @@ import Footer from '@/src/components/Footer';
 
 export default function CarDetailsPage({ params }: { params: { id: string } }) {
   const t = useTranslations();
+  const locale = useLocale();
 
   // Mock car data
   const car = {
@@ -68,9 +70,9 @@ export default function CarDetailsPage({ params }: { params: { id: string } }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Breadcrumb */}
           <div className="flex items-center space-x-2 text-sm text-gray-500 mb-6">
-            <Link href="/" className="hover:text-gray-700">Home</Link>
+            <Link href={`/${locale}`} className="hover:text-gray-700">Home</Link>
             <span>/</span>
-            <Link href="/search" className="hover:text-gray-700">Search</Link>
+            <Link href={`/${locale}/search`} className="hover:text-gray-700">Search</Link>
             <span>/</span>
             <span className="text-gray-900">
               {car.brand} {car.model}
@@ -246,7 +248,7 @@ export default function CarDetailsPage({ params }: { params: { id: string } }) {
             <h2 className="text-3xl font-bold mb-8">Similar Cars</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[1, 2, 3, 4].map((i) => (
-                <Link key={i} href={`/cars/${i}`} className="card overflow-hidden">
+                <Link key={i} href={`/${locale}/cars/${i}`} className="card overflow-hidden">
                   <div className="w-full h-32 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-5xl">
                     🚙
                   </div>
