@@ -68,55 +68,64 @@ export default function FeaturedListings() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredCars.map((car) => (
-            <Link key={car.id} href={`/cars/${car.id}`} className="card overflow-hidden group">
-              {/* Image */}
-              <div className="relative w-full h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-6xl group-hover:bg-gray-400 transition-colors">
-                {car.image}
-                {car.verified && (
-                  <div className="absolute top-2 right-2 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                    ✓ Verified
-                  </div>
-                )}
-              </div>
+          {featuredCars.map((car) => {
+            const safePrice = Number.isFinite(Number(car.price)) ? Number(car.price).toLocaleString() : 'N/A';
+            const safeMileage = Number.isFinite(Number(car.mileage)) ? Number(car.mileage).toLocaleString() : 'N/A';
+            const safeYear = car.year ?? 'N/A';
+            const safeFuel = car.fuel ?? 'Unknown';
+            const safeLocation = car.location ?? 'Unknown location';
+            const safeImage = car.image ?? '🚘';
+
+            return (
+              <Link key={car.id} href={`/cars/${car.id}`} className="card overflow-hidden group">
+                {/* Image */}
+                <div className="relative w-full h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-6xl group-hover:bg-gray-400 transition-colors">
+                  {safeImage}
+                  {car.verified && (
+                    <div className="absolute top-2 right-2 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                      ✓ {t('verified')}
+                    </div>
+                  )}
+                </div>
 
               {/* Details */}
               <div className="p-4">
                 <div className="mb-2">
                   <h3 className="font-bold text-lg">
-                    {car.brand} {car.model}
+                    {car.brand ?? 'Unknown'} {car.model ?? 'Car'}
                   </h3>
-                  <p className="text-gray-500 text-sm">{car.year}</p>
+                  <p className="text-gray-500 text-sm">{safeYear}</p>
                 </div>
 
                 {/* Price */}
                 <div className="mb-3 flex items-baseline">
-                  <span className="text-2xl font-bold text-blue-600">${car.price.toLocaleString()}</span>
+                  <span className="text-2xl font-bold text-blue-600">${safePrice}</span>
                 </div>
 
                 {/* Specs */}
                 <div className="space-y-2 text-sm text-gray-600">
                   <div className="flex justify-between">
-                    <span>Mileage</span>
-                    <span className="font-medium">{car.mileage.toLocaleString()} mi</span>
+                    <span>{t('mileage')}</span>
+                    <span className="font-medium">{safeMileage} {t('mi')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Fuel</span>
-                    <span className="font-medium">{car.fuel}</span>
+                    <span>{t('fuel')}</span>
+                    <span className="font-medium">{safeFuel}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span>Location</span>
-                    <span className="font-medium">📍 {car.location}</span>
+                    <span>{t('location')}</span>
+                    <span className="font-medium">📍 {safeLocation}</span>
                   </div>
                 </div>
 
                 {/* CTA */}
                 <button className="w-full mt-4 btn btn-secondary text-sm">
-                  View Details
+                  {t('viewDetails')}
                 </button>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

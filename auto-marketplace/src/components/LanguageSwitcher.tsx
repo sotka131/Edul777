@@ -1,8 +1,7 @@
 'use client';
 
-import { useLocale } from 'next-intl';
-import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
+import { useState, useMemo } from 'react';
 
 const languages = [
   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -11,14 +10,20 @@ const languages = [
 ];
 
 export default function LanguageSwitcher() {
-  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  // Extract locale from pathname (e.g., "/en/about" -> "en")
+  const locale = useMemo(() => {
+    const match = pathname.match(/^\/([a-z]{2})/);
+    return match ? match[1] : 'en';
+  }, [pathname]);
+
   const changeLanguage = (newLocale: string) => {
-    const newPathname = pathname.replace(`/${locale}`, `/${newLocale}`);
-    router.push(newPathname);
+    // Remove current locale prefix and add new one
+    const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}/, '') || '/';
+    router.push(`/${newLocale}${pathWithoutLocale}`);
     setIsOpen(false);
   };
 
@@ -53,3 +58,4 @@ export default function LanguageSwitcher() {
     </div>
   );
 }
+

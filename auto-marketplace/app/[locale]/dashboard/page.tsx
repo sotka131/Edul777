@@ -1,9 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from '@/src/lib/translations';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import Header from '@/src/components/Header';
 import Footer from '@/src/components/Footer';
+import { useApp } from '@/src/lib/context';
 
 const mockListings = [
   {
@@ -43,6 +45,74 @@ const mockListings = [
 
 export default function DashboardPage() {
   const t = useTranslations('seller');
+  const { user } = useApp();
+  const params = useParams();
+  const locale = (params as { locale?: string })?.locale || 'en';
+
+  if (!user) {
+    return (
+      <div className="min-h-screen flex flex-col bg-gray-100">
+        <Header />
+        <main className="flex-1 flex items-center justify-center py-28 px-4">
+          <div className="bg-white p-10 rounded-lg shadow-lg text-center">
+            <h1 className="text-3xl font-bold mb-3">Please log in</h1>
+            <p className="text-gray-600 mb-5">You need an account to view your dashboard.</p>
+            <Link href={`/${locale}/login`} className="btn btn-primary">
+              Go to Login
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (user.role === 'admin') {
+    return (
+      <div className="min-h-screen flex flex-col bg-gray-50">
+        <Header />
+        <main className="flex-1 py-14 px-4">
+          <div className="max-w-7xl mx-auto">
+            <h1 className="text-4xl font-bold mb-4">Admin dashboard</h1>
+            <p className="text-gray-600 mb-6">Redirected info for admin with management links.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <Link
+                href={`/${locale}/admin`}
+                className="btn btn-primary"
+              >
+                Go to full Admin Panel
+              </Link>
+              <Link
+                href={`/${locale}/client`}
+                className="btn btn-outline"
+              >
+                View Client Panel
+              </Link>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (user.role === 'buyer') {
+    return (
+      <div className="min-h-screen flex flex-col bg-gray-50">
+        <Header />
+        <main className="flex-1 py-14 px-4">
+          <div className="max-w-7xl mx-auto">
+            <h1 className="text-4xl font-bold mb-4">Client Dashboard</h1>
+            <p className="text-gray-600 mb-6">Use the client panel to submit ads.</p>
+            <Link href={`/${locale}/client`} className="btn btn-primary">
+              Go to Client Panel
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">

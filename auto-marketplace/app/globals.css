@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 * {
   margin: 0;
@@ -62,15 +60,15 @@ a {
   }
 
   .btn-primary {
-    @apply btn bg-blue-600 text-white hover:bg-blue-700;
+    @apply bg-blue-600 text-white hover:bg-blue-700;
   }
 
   .btn-secondary {
-    @apply btn bg-gray-200 text-gray-900 hover:bg-gray-300;
+    @apply bg-gray-200 text-gray-900 hover:bg-gray-300;
   }
 
   .btn-outline {
-    @apply btn border-2 border-gray-300 text-gray-900 hover:border-gray-400;
+    @apply border-2 border-gray-300 text-gray-900 hover:border-gray-400;
   }
 
   .card {

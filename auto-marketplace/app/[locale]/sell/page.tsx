@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from '@/src/lib/translations';
 import { useState } from 'react';
 import Header from '@/src/components/Header';
 import Footer from '@/src/components/Footer';

@@ -30,7 +30,7 @@ export default function CategoriesSection() {
                 {category.icon}
               </div>
               <h3 className="font-bold text-lg mb-2">{t(category.id as any)}</h3>
-              <p className="text-gray-500 text-sm">{category.count} listings</p>
+              <p className="text-gray-500 text-sm">{category.count} {t('listings')}</p>
             </Link>
           ))}
         </div>

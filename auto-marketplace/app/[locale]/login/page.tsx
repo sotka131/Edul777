@@ -2,18 +2,45 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useParams } from 'next/navigation';
 import Header from '@/src/components/Header';
 import Footer from '@/src/components/Footer';
+import { useApp } from '@/src/lib/context';
 
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [role, setRole] = useState<'buyer' | 'seller' | 'admin'>('buyer');
+  const router = useRouter();
+  const params = useParams();
+  const locale = (params as { locale?: string })?.locale || 'en';
+
+  const { setUser } = useApp();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert(`Welcome! You've been ${isLogin ? 'logged in' : 'registered'}.`);
+
+    const currentUser = {
+      id: String(Date.now()),
+      name: name || email.split('@')[0],
+      email,
+      phone: '000-000-000',
+      createdAt: new Date().toISOString(),
+      verified: true,
+      role,
+    };
+
+    setUser(currentUser);
+
+    alert(`Welcome! You are logged in as ${role}.`);
+
+    if (role === 'admin') {
+      router.push(`/${locale}/admin`);
+    } else {
+      router.push(`/${locale}/dashboard`);
+    }
   };
 
   return (
@@ -36,6 +63,19 @@ export default function LoginPage() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
+<div>
+                <label className="block font-medium text-sm mb-2">Role</label>
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as 'buyer' | 'seller' | 'admin')}
+                  className="input"
+                >
+                  <option value="buyer">Buyer (Client)</option>
+                  <option value="seller">Seller</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+
               {!isLogin && (
                 <div>
                   <label className="block font-medium text-sm mb-2">Name</label>

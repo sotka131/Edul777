@@ -6,7 +6,8 @@
     "favorites": "Favorites",
     "profile": "Profile",
     "logout": "Logout",
-    "login": "Login"
+    "login": "Login",
+    "about": "About"
   },
   "common": {
     "search": "Search",
@@ -41,17 +42,29 @@
     "sedan": "Sedans",
     "electric": "Electric Vehicles",
     "luxury": "Luxury",
-    "family": "Family Cars"
+    "family": "Family Cars",
+    "listings": "listings"
   },
   "featured": {
     "title": "Featured Listings",
-    "viewAll": "View All Listings"
+    "viewAll": "View All Listings",
+    "verified": "Verified",
+    "viewDetails": "View Details",
+    "mileage": "Mileage",
+    "fuel": "Fuel",
+    "location": "Location",
+    "mi": "mi"
   },
   "trust": {
     "verified": "Verified Sellers",
     "inspected": "Inspected Vehicles",
     "financing": "Easy Financing",
-    "secure": "Secure Transactions"
+    "secure": "Secure Transactions",
+    "title": "Why Choose AutoMarket",
+    "verifiedDesc": "All sellers are verified and reviewed",
+    "inspectedDesc": "Every vehicle is inspected by experts",
+    "financingDesc": "Flexible financing options available",
+    "secureDesc": "Secure payment and transaction handling"
   },
   "carDetails": {
     "title": "Vehicle Details",
@@ -123,7 +136,7 @@
     "mileage": "Mileage",
     "fuelType": "Fuel Type",
     "transmission": "Transmission",
-    "driverain": "Drive Train",
+    "driveTrain": "Drive Train",
     "bodyType": "Body Type",
     "priceRange": "Price Range",
     "condition": "Condition",
@@ -137,5 +150,56 @@
     "title": "Page Not Found",
     "message": "Sorry, we couldn't find what you're looking for.",
     "goHome": "Go Home"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "forBuyers": "For Buyers",
+    "forSellers": "For Sellers",
+    "buyerSteps": {
+      "browseCars": {
+        "title": "Browse Cars",
+        "description": "Search through thousands of verified listings"
+      },
+      "compare": {
+        "title": "Compare",
+        "description": "Review detailed specs, history, and inspection reports"
+      },
+      "contactSeller": {
+        "title": "Contact Seller",
+        "description": "Message or call the seller directly through our platform"
+      },
+      "completePurchase": {
+        "title": "Complete Purchase",
+        "description": "Secure payment handling and smooth transaction"
+      }
+    },
+    "sellerSteps": {
+      "listYourCar": {
+        "title": "List Your Car",
+        "description": "Add details and photos in just 5 minutes"
+      },
+      "getVerified": {
+        "title": "Get Verified",
+        "description": "Complete seller verification process"
+      },
+      "receiveInquiries": {
+        "title": "Receive Inquiries",
+        "description": "Get messages from interested buyers"
+      },
+      "closeTheDeal": {
+        "title": "Close the Deal",
+        "description": "Negotiate and finalize the sale securely"
+      }
+    }
+  },
+  "footer": {
+    "description": "Premium automotive marketplace for buying and selling cars",
+    "platform": "Platform",
+    "company": "Company",
+    "support": "Support",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© 2024 AutoMarket. All rights reserved."
   }
 }

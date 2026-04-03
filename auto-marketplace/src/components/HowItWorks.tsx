@@ -1,68 +1,63 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 export default function HowItWorks() {
+  const t = useTranslations('howItWorks');
   const buyerSteps = [
     {
       number: 1,
-      title: 'Browse Cars',
-      description: 'Search through thousands of verified listings'
+      id: 'browseCars'
     },
     {
       number: 2,
-      title: 'Compare',
-      description: 'Review detailed specs, history, and inspection reports'
+      id: 'compare'
     },
     {
       number: 3,
-      title: 'Contact Seller',
-      description: 'Message or call the seller directly through our platform'
+      id: 'contactSeller'
     },
     {
       number: 4,
-      title: 'Complete Purchase',
-      description: 'Secure payment handling and smooth transaction'
+      id: 'completePurchase'
     },
   ];
 
   const sellerSteps = [
     {
       number: 1,
-      title: 'List Your Car',
-      description: 'Add details and photos in just 5 minutes'
+      id: 'listYourCar'
     },
     {
       number: 2,
-      title: 'Get Verified',
-      description: 'Complete seller verification process'
+      id: 'getVerified'
     },
     {
       number: 3,
-      title: 'Receive Inquiries',
-      description: 'Get messages from interested buyers'
+      id: 'receiveInquiries'
     },
     {
       number: 4,
-      title: 'Close the Deal',
-      description: 'Negotiate and finalize the sale securely'
+      id: 'closeTheDeal'
     },
   ];
 
   return (
     <section className="py-16 sm:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">How It Works</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">{t('title')}</h2>
 
         {/* Buyer Flow */}
         <div className="mb-20">
-          <h3 className="text-2xl font-bold mb-12 text-center">For Buyers</h3>
+          <h3 className="text-2xl font-bold mb-12 text-center">{t('forBuyers')}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {buyerSteps.map((step) => (
               <div key={step.number} className="card p-6 text-center">
                 <div className="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
                   {step.number}
                 </div>
-                <h4 className="font-bold text-lg mb-2">{step.title}</h4>
-                <p className="text-gray-600">{step.description}</p>
+                <h4 className="font-bold text-lg mb-2">{t(`buyerSteps.${step.id}.title`)}</h4>
+                <p className="text-gray-600">{t(`buyerSteps.${step.id}.description`)}</p>
               </div>
             ))}
           </div>
@@ -70,15 +65,15 @@ export default function HowItWorks() {
 
         {/* Seller Flow */}
         <div>
-          <h3 className="text-2xl font-bold mb-12 text-center">For Sellers</h3>
+          <h3 className="text-2xl font-bold mb-12 text-center">{t('forSellers')}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {sellerSteps.map((step) => (
               <div key={step.number} className="card p-6 text-center">
                 <div className="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
                   {step.number}
                 </div>
-                <h4 className="font-bold text-lg mb-2">{step.title}</h4>
-                <p className="text-gray-600">{step.description}</p>
+                <h4 className="font-bold text-lg mb-2">{t(`sellerSteps.${step.id}.title`)}</h4>
+                <p className="text-gray-600">{t(`sellerSteps.${step.id}.description`)}</p>
               </div>
             ))}
           </div>

@@ -40,7 +40,7 @@ export default function HeroSection() {
                 className="flex-1 px-6 py-4 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <Link href="/search" className="btn btn-primary whitespace-nowrap">
-                Search
+                {t('search')}
               </Link>
             </div>
           </div>
