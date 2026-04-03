@@ -1,65 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-const mockListings = [
-  {
-    id: 1,
-    carId: 1,
-    status: 'active',
-    views: 342,
-    saves: 45,
-    messages: 12,
-    leads: 3,
-    createdAt: '2024-03-10',
-    publishedAt: '2024-03-10',
-  },
-  {
-    id: 2,
-    carId: 2,
-    status: 'active',
-    views: 128,
-    saves: 18,
-    messages: 3,
-    leads: 1,
-    createdAt: '2024-03-05',
-    publishedAt: '2024-03-05',
-  },
-  {
-    id: 3,
-    carId: 3,
-    status: 'sold',
-    views: 521,
-    saves: 87,
-    messages: 28,
-    leads: 5,
-    createdAt: '2024-02-28',
-    publishedAt: '2024-02-28',
-  },
-];
+import { isSupabaseConfigured } from '@/src/lib/supabase/env';
+import { mapListingRow } from '@/src/lib/supabase/mappers';
+import { createSupabaseServerClient } from '@/src/lib/supabase/server';
 
 export async function GET(request: NextRequest) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      { error: 'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.' },
+      { status: 503 }
+    );
+  }
+
   const searchParams = request.nextUrl.searchParams;
   const sellerId = searchParams.get('sellerId');
   const status = searchParams.get('status');
+  const supabase = await createSupabaseServerClient();
 
-  let filtered = mockListings;
+  let query = supabase.from('listings').select('*');
 
   if (status) {
-    filtered = filtered.filter((l) => l.status === status);
+    query = query.eq('status', status);
   }
 
   if (sellerId) {
-    filtered = filtered.filter((l) => l.id === parseInt(sellerId));
+    query = query.eq('seller_id', sellerId);
   }
 
+  const { data, error } = await query.order('id');
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  const listings = (data ?? []).map(mapListingRow);
+
   return NextResponse.json({
-    listings: filtered,
-    total: filtered.length,
+    listings,
+    total: listings.length,
     stats: {
-      totalViews: filtered.reduce((sum, l) => sum + l.views, 0),
-      totalSaves: filtered.reduce((sum, l) => sum + l.saves, 0),
-      totalMessages: filtered.reduce((sum, l) => sum + l.messages, 0),
-      activeListing: filtered.filter((l) => l.status === 'active').length,
-      soldListings: filtered.filter((l) => l.status === 'sold').length,
+      totalViews: listings.reduce((sum, listing) => sum + listing.views, 0),
+      totalSaves: listings.reduce((sum, listing) => sum + listing.saves, 0),
+      totalMessages: listings.reduce((sum, listing) => sum + listing.messages, 0),
+      activeListing: listings.filter((listing) => listing.status === 'active').length,
+      soldListings: listings.filter((listing) => listing.status === 'sold').length,
     },
   });
 }
